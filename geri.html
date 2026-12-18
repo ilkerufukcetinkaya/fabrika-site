@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Fabrika'ya dönülüyor…</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+<p id="durum">Fabrika'ya dönülüyor… · Returning to Fabrika…</p>
+<noscript><p>Bu sayfa JavaScript ister. · This page needs JavaScript.</p></noscript>
+</main>
+<script>
+// OAuth geri dönüş yönlendiricisi. Sorgu parametrelerini (code, state, error…) olduğu gibi
+// sahibin kendi bilgisayarındaki Fabrika'ya (127.0.0.1:8765) iletir. Hiçbir şeyi saklamaz,
+// hiçbir yere göndermez, kaydetmez.
+(function () {
+  var sorgu = window.location.search;
+  if ((!sorgu || sorgu === "?") && window.location.hash.length > 1) {
+    sorgu = "?" + window.location.hash.slice(1);
+  }
+  var hedef = "http://127.0.0.1:8765/geri" + (sorgu || "");
+  setTimeout(function () { window.location.replace(hedef); }, 300);
+})();
+</script>
+</body>
+</html>
